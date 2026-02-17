@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dice Roller</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#e78d8d;
+  color:white;
+}
+
+
+.dice-container{
+  background:#fdfdfd;
+  padding:40px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,255,255,0.4);
+  width:300px;
+}
+
+.heading{
+  margin-bottom:25px;
+  font-size:28px;
+  letter-spacing:2px;
+  color: #111;
+}
+
+
+.img-dice{
+  width:120px;
+  height:120px;
+  margin:20px auto;
+  display:block;
+  border-radius:15px;
+  box-shadow:0 0 15px cyan;
+}
+
+
+.btn-roll{
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+  border:none;
+  border-radius:30px;
+  background:cyan;
+  color:rgb(253, 248, 248);
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn-roll:hover{
+  background:#00ffff;
+  box-shadow:0 0 20px cyan;
+  transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="dice-container">
+  <h1 class="heading">Dice Roller</h1>
+
+  <img src="one.png" id="img-dice" class="img-dice">
+
+  <button onclick="rollDice()" class="btn-roll">
+    Roll Dice
+  </button>
+</div>
+
+<script>
+const imgDice = document.getElementById("img-dice");
+
+function getDiceFace(){
+  const min = 1;
+  const max = 6;
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function rollDice(){
+  const diceFace = getDiceFace();
+
+  if(diceFace == 1){
+    imgDice.src = "one.png";
+  }
+  else if(diceFace == 2){
+    imgDice.src = "two.png";
+  }
+  else if(diceFace == 3){
+    imgDice.src = "three.png";
+  }
+  else if(diceFace == 4){
+    imgDice.src = "four.png";
+  }
+  else if(diceFace == 5){
+    imgDice.src = "five.png";
+  }
+  else if(diceFace == 6){
+    imgDice.src = "six.png";
+  }
+}
+</script>
+
+</body>
+</html>
